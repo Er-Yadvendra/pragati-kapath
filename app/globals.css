@@ -1,0 +1,124 @@
+/* @import rules must be at the very top of the stylesheet */
+@import url('https://fonts.googleapis.com/css2?family=Teko:wght@300;400;500;600;700&family=Hind:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #FBFBFB;
+  --foreground: #000000;
+  --accent: #ED1C24;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--background);
+  color: var(--foreground);
+  overflow-x: hidden;
+  position: relative;
+  /* Don't hide cursor until custom cursor is confirmed working */
+  cursor: auto;
+}
+
+/* Premium Typography - Luxury Standard */
+.hero-title {
+  font-family: 'Teko', sans-serif;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  color: #000000;
+}
+
+.body-text {
+  font-family: 'Inter', sans-serif;
+  font-size: 1.1rem;
+  line-height: 1.75;
+  opacity: 0.6;
+  color: #000000;
+}
+
+/* Hindi text styling */
+.hindi-text {
+  font-family: 'Hind', sans-serif;
+}
+
+/* English text styling */
+.english-text {
+  font-family: 'Inter', sans-serif;
+}
+
+/* Premium Hero Title */
+.hero-title {
+  font-family: 'Teko', sans-serif;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* Premium Hero Subtitle */
+.hero-subtitle {
+  font-family: 'Hind', sans-serif;
+  font-weight: 400;
+  font-size: 1.25rem;
+}
+
+/* Ensure clip-path works across browsers */
+@supports not (clip-path: inset(0%)) {
+  .hero-title span {
+    overflow: hidden;
+    display: inline-block;
+  }
+}
+
+/* About Section - Image cut-out styles */
+.about-image {
+  position: relative;
+  isolation: isolate;
+}
+
+.about-image::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: inherit;
+  filter: inherit;
+  z-index: -1;
+}
+
+/* Smooth filter transitions */
+.about-image {
+  will-change: filter;
+  backface-visibility: hidden;
+  transform: translateZ(0);
+}
+
+/* PDA Video Masking Animations */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.02);
+  }
+}
+
+@keyframes gradientShift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
